@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cholakart| Premium E-Commerce</title>
+    <meta name="description" content="Experience premium shopping with CholaShop. Top brands, lowest prices.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">Chola<span>Shop</span></a>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <select id="category-select">
+                        <option value="all">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="fashion">Fashion</option>
+                        <option value="mobiles">Mobiles</option>
+                        <option value="laptops">Laptops</option>
+                    </select>
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more..." autocomplete="off">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div id="search-suggestions" class="suggestions-box hidden"></div>
+            </div>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#shop" class="nav-link">Shop</a>
+                <a href="#deals" class="nav-link">Deals</a>
+                <a href="#footer" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" aria-label="Toggle Theme" class="action-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="wishlist-btn" aria-label="Wishlist" class="action-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </button>
+                <button id="cart-btn" aria-label="Cart" class="action-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="carousel">
+                <div class="carousel-slide active" style="background: linear-gradient(135deg, rgba(9,15,41,0.8), rgba(12,24,68,0.7)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1400&q=80') center/cover;">
+                    <div class="hero-content">
+                        <span class="discount-label">Up to 60% Off</span>
+                        <h1>Ultimate Electronics Fest</h1>
+                        <p>Upgrade your lifestyle with top-tier gadgets and smarter accessories.</p>
+                        <a href="#shop" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background: linear-gradient(135deg, rgba(41,9,29,0.8), rgba(68,12,49,0.7)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80') center/cover;">
+                    <div class="hero-content">
+                        <span class="discount-label">New Season</span>
+                        <h1>Define Your Style</h1>
+                        <p>Explore exclusive, premium fashion items curated just for you.</p>
+                        <a href="#shop" class="btn btn-primary">Explore Trends <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-arrow prev" id="prev-slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-arrow next" id="next-slide"><i class="fas fa-chevron-right"></i></button>
+        </section>
+
+        <section class="categories-section section-padding">
+            <h2 class="section-title">Shop by Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="electronics">
+                    <div class="cat-icon-wrap"><i class="fas fa-plug"></i></div>
+                    <h3>Electronics</h3>
+                </div>
+                <div class="category-card" data-category="fashion">
+                    <div class="cat-icon-wrap"><i class="fas fa-tshirt"></i></div>
+                    <h3>Fashion</h3>
+                </div>
+                <div class="category-card" data-category="mobiles">
+                    <div class="cat-icon-wrap"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobiles</h3>
+                </div>
+                <div class="category-card" data-category="laptops">
+                    <div class="cat-icon-wrap"><i class="fas fa-laptop"></i></div>
+                    <h3>Laptops</h3>
+                </div>
+                <div class="category-card" data-category="grocery">
+                    <div class="cat-icon-wrap"><i class="fas fa-apple-alt"></i></div>
+                    <h3>Grocery</h3>
+                </div>
+                <div class="category-card" data-category="beauty">
+                    <div class="cat-icon-wrap"><i class="fa-solid fa-sparkles"></i></div>
+                    <h3>Beauty</h3>
+                </div>
+                <div class="category-card" data-category="home">
+                    <div class="cat-icon-wrap"><i class="fas fa-home"></i></div>
+                    <h3>Home</h3>
+                </div>
+                <div class="category-card" data-category="sports">
+                    <div class="cat-icon-wrap"><i class="fas fa-running"></i></div>
+                    <h3>Sports</h3>
+                </div>
+                <div class="category-card" data-category="toys">
+                    <div class="cat-icon-wrap"><i class="fas fa-gamepad"></i></div>
+                    <h3>Toys</h3>
+                </div>
+                <div class="category-card" data-category="furniture">
+                    <div class="cat-icon-wrap"><i class="fas fa-chair"></i></div>
+                    <h3>Furniture</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="deals" class="flash-sale-section section-padding">
+            <div class="flash-sale-banner">
+                <div class="flash-info">
+                    <h2><i class="fas fa-bolt"></i> Flash Sale Ending Soon!</h2>
+                    <p>Grab exclusive deals before they vanish into thin air.</p>
+                </div>
+                <div class="countdown-timer" id="countdown">
+                    <div class="time-block"><span id="days">00</span><label>Days</label></div>
+                    <div class="time-block"><span id="hours">00</span><label>Hrs</label></div>
+                    <div class="time-block"><span id="minutes">00</span><label>Mins</label></div>
+                    <div class="time-block"><span id="seconds">00</span><label>Secs</label></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop" class="shop-section section-padding">
+            <div class="shop-layout">
+                <aside class="shop-sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Sort Products</h3>
+                        <select id="sort-select" class="form-control">
+                            <option value="default">Default Features</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                    <div class="sidebar-widget">
+                        <h3>Filter Price</h3>
+                        <div class="price-range-wrap">
+                            <input type="range" id="price-range" min="0" max="2000" value="2000">
+                            <div class="price-labels">
+                                <span>$0</span>
+                                <span id="price-max-label">$2000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="clear-filters" class="btn btn-secondary btn-block">Reset Filters</button>
+                </aside>
+
+                <div class="products-container-wrap">
+                    <h2 class="section-title">Discover Products</h2>
+                    <div class="products-grid" id="products-grid">
+                        </div>
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recent-view" class="recent-view-section section-padding hidden">
+            <h2 class="section-title">Recently Viewed</h2>
+            <div class="products-grid" id="recent-grid"></div>
+        </section>
+
+        <section class="reviews-section section-padding">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="reviews-container">
+                <div class="review-slider" id="review-slider">
+                    <div class="review-card">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Customer">
+                        <h4>Sarah Jenkins</h4>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Exceptional shipping speeds and customer service standard! The products exceed expectations and quality control is top notch."</p>
+                    </div>
+                    <div class="review-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Customer">
+                        <h4>Marcus Vance</h4>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <p>"Highly recommend CholaShop for tech purchases. Got my laptop packaged robustly with original warranty papers intact."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter-section section-padding">
+            <div class="newsletter-card">
+                <h2>Join the Inner Circle</h2>
+                <p>Subscribe to catch notifications on modern arrivals, private flash events and drops.</p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>CholaShop</h3>
+                <p>Delivering high quality products across electronics, essentials, design and fashion directly to your doorstep.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#shop">Shop Marketplace</a>
+                <a href="#deals">Flash Deals</a>
+                <a href="#">About Corporate</a>
+            </div>
+            <div class="footer-column">
+                <h3>Policy Desk</h3>
+                <a href="#">Privacy Framework</a>
+                <a href="#">Terms & Rules</a>
+                <a href="#">Returns Portal</a>
+                <a href="#">Shipping Rates</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Support</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 100 Tech Avenue, Suite 500</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 019-2834</p>
+                <p><i class="fas fa-envelope"></i> help@cholashop.domain</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CholaShop Platform Ecosystem. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cart-drawer" class="drawer">
+        <div class="drawer-overlay"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>Your Shopping Cart (<span id="drawer-cart-count">0</span>)</h3>
+                <button class="close-drawer-btn" id="close-cart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="drawer-body" id="cart-drawer-items">
+                </div>
+            <div class="drawer-footer">
+                <div class="cart-summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-total-price">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkout-btn">Proceed To Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="wishlist-drawer" class="drawer">
+        <div class="drawer-overlay"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>Your Saved Wishlist</h3>
+                <button class="close-drawer-btn" id="close-wishlist"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="drawer-body" id="wishlist-drawer-items">
+                </div>
+        </div>
+    </div>
+
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button class="close-modal-btn" id="close-modal"><i class="fas fa-times"></i></button>
+            <div class="modal-layout" id="modal-product-content">
+                </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
